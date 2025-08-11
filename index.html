@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Discover Mini – Spotify Replica</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <div class="title-wrap">
+          <h1>Discover Mini</h1>
+          <span id="newBadge" class="badge hidden">New this week</span>
+        </div>
+        <div class="actions">
+          <button id="improveFeedBtn" class="btn">Improve my feed</button>
+          <button id="metricsBtn" class="btn btn-secondary">Metrics</button>
+          <label class="switch" title="Opt out of Discover Mini">
+            <input type="checkbox" id="optOutToggle">
+            <span class="slider"></span>
+            <span class="switch-label">Opt out</span>
+          </label>
+        </div>
+      </header>
+
+      <main>
+        <section id="playlistSection" class="playlist-section">
+          <div id="playlistHeader" class="playlist-header">
+            <div class="subtitle">30 tracks picked for you</div>
+            <div id="weekLabel" class="dim"></div>
+          </div>
+          <div id="playlist" class="playlist"></div>
+        </section>
+
+        <section id="metricsPanel" class="metrics-panel hidden" aria-hidden="true">
+          <div class="metrics-header">
+            <h2>Session Metrics</h2>
+            <button id="closeMetricsBtn" class="icon-btn" aria-label="Close">✕</button>
+          </div>
+          <div id="metricsContent" class="metrics-content"></div>
+          <div class="metrics-actions">
+            <button id="exportEventsBtn" class="btn">Export events JSON</button>
+            <button id="resetDataBtn" class="btn btn-danger">Reset local data</button>
+          </div>
+        </section>
+      </main>
+
+      <dialog id="improveFeedDialog" class="sheet">
+        <form method="dialog" class="sheet-inner">
+          <header class="sheet-header">
+            <h3>Improve my feed</h3>
+            <button id="closeSheetBtn" value="cancel" class="icon-btn" aria-label="Close">✕</button>
+          </header>
+          <div class="sheet-content">
+            <div>
+              <h4>Genres</h4>
+              <div id="genreChips" class="chips"></div>
+            </div>
+            <div>
+              <h4>Artists</h4>
+              <div id="artistChips" class="chips"></div>
+            </div>
+          </div>
+          <footer class="sheet-footer">
+            <button id="clearPrefsBtn" class="btn btn-secondary" type="button">Clear</button>
+            <div class="spacer"></div>
+            <button id="applyPrefsBtn" class="btn" value="default">Apply</button>
+          </footer>
+        </form>
+      </dialog>
+
+      <footer class="app-footer">
+        <span>Portfolio project – Discover Weekly mini replica (no backend)</span>
+        <a href="https://github.com/" target="_blank" rel="noreferrer">Source</a>
+      </footer>
+    </div>
+
+    <script src="data/tracks.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html> 
